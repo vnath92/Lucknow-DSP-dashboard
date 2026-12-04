@@ -83,7 +83,16 @@ which has no `.round()` — `AttributeError: 'float' object has no attribute
 Sidebar list in `main()`: Main Category Summary, Subcategory Drill-Down,
 Zone-wise Drill-Down, Officer Leaderboard, Age-wise Pendency, Monthly Trend
 Analysis, Custom Date Range Analysis, Quarterly Performance (FY), Surveyor
-Performance, Summary Report, Quality Check Status.
+Performance, Summary Report, Quality Check Status, CAAQM Focus Survey.
+
+**CAAQM Focus Survey** tags tickets within `CAAQM_RADIUS_KM` (3 km) of each
+station in the CAAQM tab of the mapping sheet (`CAAQM_POINTS_URL`; columns found
+by header `CAAQM` / `Lat` / `Long`). Ticket coordinates come from `Latitude` /
+`Longitude` in the dump; blank, 0/0 and out-of-range values are counted as
+"no usable coordinates". Some circles overlap (Aliganj/Kukrail, Kukrail/Gomti
+Nagar, Lalbagh/Talkatora), so `tag_caaqm_tickets()` returns one row per
+ticket–station pair with a `Nearest` flag; the view's toggle picks nearest-only
+(default) or every station.
 
 Status semantics: `RESOLVED_STATUSES = ["Resolved", "Closed / Complied"]` defines
 "closed" everywhere. `Submit for Approval` is **pending**, reported as its own
