@@ -94,6 +94,17 @@ Kukrail/Gomti Nagar and Lalbagh/Talkatora overlapped at 3 km), so `tag_caaqm_tic
 ticket–station pair with a `Nearest` flag; the view's toggle picks nearest-only
 (default) or every station.
 
+**Live AQI panel** (top of that view): one card per station from the aqicn.org
+(WAQI) API. Each station's aqicn page link is in the CAAQM tab, column found by
+content (`aqicn.org`); `waqi_target_from_link()` turns it into a feed target, and
+a blank link falls back to WAQI's nearest station to the row's Lat/Long. Token is
+the secret `WAQI_TOKEN` (Streamlit Cloud Secrets; locally `.streamlit/secrets.toml`,
+git-ignored). Readings cache 15 min. The scale is **US EPA AQI, not India's NAQI**,
+and PM values are US sub-indices, not µg/m³; the caption says so. Readings older than
+3 h are flagged, older than 48 h shown as offline, and a WAQI station more than 1 km
+from the sheet's coordinates is flagged. As of Dec 2026, WAQI has no live feed for
+KV Aliganj: its "Central School" feed (3.2 km away) stopped on 23 Jun 2026.
+
 Status semantics: `RESOLVED_STATUSES = ["Resolved", "Closed / Complied"]` defines
 "closed" everywhere. `Submit for Approval` is **pending**, reported as its own
 column but still counted inside Pending (Pending = Raised − Closed).
